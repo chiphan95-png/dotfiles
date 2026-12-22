@@ -1,33 +1,46 @@
 return {
-        "nvim-lualine/lualine.nvim",
-        dependencies = { "nvim-tree/nvim-web-devicons" },
-        opts = {
-            options = { theme = "powerline", globalstatus = true },
-            tabline = {
-                lualine_a = { "mode" },
-                lualine_b = { "branch", "diff", "diagnostics" },
-                lualine_c = {},
-                lualine_x = {},
-                lualine_y = { "filetype" },
-                lualine_z = { "location" },
+      "nvim-lualine/lualine.nvim",
+      opts = function()
+        local function cwd_name()
+          return vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
+        end
+
+        return {
+          options = {
+            theme = "auto",
+            globalstatus = true,
+            component_separators = { left = "", right = "" },
+            section_separators = { left = "", right = "" },
+          },
+          sections = {
+            lualine_a = {
+              { "mode", icon = "" },
             },
-            sections = {
-                lualine_a = {{
-                    "buffers",
-                    mode = 2,
-                    show_filename_only = true,
-                    show_modified_status = true,
-                }},
-                lualine_b = {},
-                lualine_c = {},
-                lualine_x = { "encoding", "fileformat" },
-                lualine_y = { "progress" },
-                lualine_z = {},
+            lualine_b = {
+                {"branch", icon = ""},
+                "diff",
+              -- { "filename", path = 0, icon = "󰈔" },
+                "buffers",
             },
-        },
-        keys = {
-            { "<Tab>", "<cmd>bnext<CR>", desc = "Next buffer" },
-            { "<S-Tab>", "<cmd>bprev<CR>", desc = "Previous buffer" },
-            { "<leader>x", "<cmd>bdelete<CR>", desc = "Close buffer" },
-        },
-}
+            lualine_c = {},
+            lualine_x = {},
+            lualine_y = {
+              {
+                cwd_name,
+        	icon = "󰉋",
+        	color = { fg = "#1e1e2e", bg = "#f38ba8", gui = "bold" },
+        	separator = { left = "" },
+              },
+            },
+            lualine_z = {
+              {
+                "progress",
+        	icon = "",
+        	color = { fg = "#1e1e2e", bg = "#a6e3a1", gui = "bold" },
+                separator = { left = "" },
+              },
+            },
+          },
+        }
+      end,
+    }

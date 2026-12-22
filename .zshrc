@@ -16,16 +16,20 @@ history() {
 HISTCONTROL=ignoreboth
 
 # Set cursor to blinking vertical line
-echo -ne '\e[5 q'
+# echo -ne '\e[5 q'
 
 # Keep blinking line cursor on every prompt
-autoload -Uz add-zsh-hook
+# autoload -Uz add-zsh-hook
 _set_cursor_beam() { echo -ne '\e[5 q'; }
-add-zsh-hook precmd _set_cursor_beam
+# add-zsh-hook precmd _set_cursor_beam
 
 # Useful completion
 autoload -Uz compinit
 compinit
+
+# Go configuration /
+export GOPATH="$HOME/go"
+export PATH="$PATH:$GOPATH/bin"
 
 # Don't beep
 unsetopt BEEP
@@ -42,11 +46,15 @@ bindkey '^?' backward-delete-char
 
 # Aliases
 alias gay="agy"
+alias off="systemctl poweroff"
+alias sus="systemctl suspend"
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 alias ..='cd ..'
 alias ...='cd ../../../'
 alias ....='cd ../../../../'
+alias keishagrey='ssh -p 2222 chiphanhuu@192.168.1.10'
+alias y='yazi'
 
 ## Functions
 
@@ -107,7 +115,7 @@ export PATH="$HOME/.npm-global/bin:$PATH"
 
 # Starship prompt
 # eval "$(starship init zsh)"
-eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/kali.omp.json)"
+eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/markbull.omp.json)"
 
 # Custom highlight colors matching Starship Nord palette
 typeset -A ZSH_HIGHLIGHT_STYLES
@@ -126,3 +134,4 @@ source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zs
 if [ -z "$TMUX" ]; then
     tmux attach-session -t default || tmux new-session -s default
 fi
+export PATH="$HOME/.local/bin:$PATH"

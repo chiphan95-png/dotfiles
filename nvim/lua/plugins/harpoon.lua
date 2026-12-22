@@ -8,7 +8,7 @@ return {
 
             harpoon:setup()
 
-            vim.keymap.set("n", "<leader>ha", function()
+            vim.keymap.set("n", "<leader>a", function()
                 harpoon:list():add()
             end, { desc = "Harpoon: add file" })
 

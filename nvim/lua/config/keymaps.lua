@@ -1,3 +1,4 @@
+
 -- File shortcuts
 vim.keymap.set("n", "<leader>w", "<cmd>w<CR>", { desc = "Save file" })
 vim.keymap.set("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit" })
@@ -11,6 +12,16 @@ vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Window left" })
 vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Window down" })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Window up" })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Window right" })
+
+-- ── Yank to system clipboard ─────────────────────────────────
+-- <leader>y yanks to the system clipboard (+) in both normal and visual mode.
+vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
+-- <leader>Y yanks the whole line to the system clipboard.
+vim.keymap.set("n", "<leader>Y", [["+Y]])
+
+-- ── Delete to black hole register ───────────────────────────
+-- <leader>d deletes text without yanking it — deleted text won't overwrite your clipboard.
+vim.keymap.set({ "n", "v" }, "<leader>d", "\"_d")
 
 -- Move seleced line in "Visual mode"
 vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })

@@ -5,11 +5,31 @@ return {
         opts = {},
     },
 
+    -- 1b. Mason Tool Installer: ensures non-LSP tools (formatters, linters) are installed
+    {
+        "WhoIsSethDaniel/mason-tool-installer.nvim",
+        opts = {
+            ensure_installed = {
+                -- Go tools
+                "goimports",
+                "gofumpt",
+                "golangci-lint",
+                -- Python formatters (already in use)
+                "black",
+                "isort",
+                -- Lua formatter
+                "stylua",
+            },
+            auto_update = false,
+            run_on_start = true,
+        },
+    },
+
     -- 2. Mason LSPConfig: Automatically installs missing LSPs
     {
         "williamboman/mason-lspconfig.nvim",
         opts = {
-            ensure_installed = { "pyright", "jdtls" },
+            ensure_installed = { "pyright", "jdtls", "gopls" },
             -- Pyright is enabled explicitly below. Java is started by nvim-jdtls
             -- from ftplugin/java.lua, so don't auto-enable it here.
             automatic_enable = false,
@@ -37,6 +57,29 @@ return {
                 },
             })
             vim.lsp.enable("pyright")
+
+            -- Go: gopls
+            vim.lsp.config("gopls", {
+                capabilities = capabilities,
+                settings = {
+                    gopls = {
+                        analyses = {
+                            unusedparams = true,
+                            shadow = true,
+                        },
+                        staticcheck = true,
+                        gofumpt = true,
+                        hints = {
+                            assignVariableTypes = true,
+                            compositeLiteralFields = true,
+                            functionTypeParameters = true,
+                            parameterNames = true,
+                            rangeVariableTypes = true,
+                        },
+                    },
+                },
+            })
+            vim.lsp.enable("gopls")
 
             vim.api.nvim_create_autocmd("LspAttach", {
                 callback = function(event)

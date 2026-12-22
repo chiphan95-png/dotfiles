@@ -5,6 +5,7 @@ return {
 			formatters_by_ft = {
 				python = { "isort", "black" },
 				lua = { "stylua" },
+				go = { "goimports", "gofmt" },
 				javascript = { "prettier" },
 				javascriptreact = { "prettier" },
 				typescript = { "prettier" },
